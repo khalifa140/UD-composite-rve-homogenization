@@ -20,8 +20,9 @@ This repository contains the key algorithmic functions used to generate the data
 
 ```bash
 pip install -r requirements.txt
+```
 
-## Abaqus/CAE FE Execution
+### Abaqus/CAE FE Execution
 node_balance_check.py and structured_sweep_mesh.py execute directly within the Abaqus/CAE kernel:
 
 - Abaqus/CAE 2021 or later (with built-in Python kernel)
