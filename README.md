@@ -1,22 +1,31 @@
-# Code for: Effective elastic properties of unidirectional T300/epoxy
-# composites from finite element homogenization
+# Code for: Dataset of effective elastic properties of unidirectional T300/epoxy composites under periodic homogenization
 
-This folder contains the key algorithmic functions used to generate
-the dataset described in the accompanying manuscript.
+This repository contains the key algorithmic functions used to generate the dataset described in the accompanying manuscript.
 
 ## Files
 
 | File | Implements | Description |
 |------|-----------|-------------|
-| fiber_placement.py | Algorithm 1 | Hexagonal-seeded Monte Carlo fiber placement |
-| node_balance_check.py | Algorithm 2 | Node-pairing pre-flight verification |
-| structured_sweep_mesh.py | Section 4.5, Listing 1 | Structured sweep meshing with Z-edge locking |
-| easypbc_output_reader.py | Listing 3 | EasyPBC output reader with axis remapping |
+| `fiber_placement.py` | Algorithm 1 | Hexagonal-seeded Monte Carlo fiber placement |
+| `node_balance_check.py` | Algorithm 2 | Node-pairing pre-flight verification |
+| `structured_sweep_mesh.py` | Section 4.5, Listing 1 | Structured sweep meshing with Z-edge locking |
+| `easypbc_output_reader.py` | Listing 3 | EasyPBC output reader with axis remapping |
+| `requirements.txt` | Environment | Python package dependencies for standalone execution |
 
-## Requirements
+## Requirements & Environment
 
-- fiber_placement.py: Python standard library only (no Abaqus needed)
-- All other files: Abaqus/CAE 2021 or later with the EasyPBC plugin v1.4
+### Standalone Python Execution
+
+`fiber_placement.py` and `easypbc_output_reader.py` run on standard Python 3.8+ (or Python 2.7) without requiring Abaqus. For data post-processing and analysis, install dependencies via:
+
+```bash
+pip install -r requirements.txt
+
+## Abaqus/CAE FE Execution
+node_balance_check.py and structured_sweep_mesh.py execute directly within the Abaqus/CAE kernel:
+
+- Abaqus/CAE 2021 or later (with built-in Python kernel)
+- EasyPBC plugin (v1.4) installed in the Abaqus abaqus_plugins directory
 
 ## Notes
 
