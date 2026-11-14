@@ -1,0 +1,7 @@
+# Requirements for standalone Python tools, validation, and post-processing
+# Note: Scripts executed inside Abaqus/CAE use Abaqus's built-in Python environment.
+
+numpy>=1.19.0
+pandas>=1.2.0
+scipy>=1.5.0
+matplotlib>=3.3.0
